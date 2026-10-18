@@ -1,0 +1,179 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.monthSelector {
+  display: flex;
+  width: 400px;
+  flex-direction: row;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leftButton, .rightButton {
+  width: 50px;
+  height: 50px;
+}
+
+.income {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+  margin-bottom: 30px;
+}
+
+.income-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.income-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.expenses {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.expense-form {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.expense-category {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+}
+
+.category-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.totalAmount {
+  display: flex;
+  flex-direction: row;
+  gap: 50px;
+  margin-top: 20px;
+}
+
+.total-expense-layout {
+  display: flex;
+  flex-direction: row;
+  width: 300px;
+  justify-content: space-between;
+}
+
+.total-saved-layout {
+  display: flex;
+  flex-direction: row;
+  width: 300px;
+  justify-content: space-between;
+}
+
+.main-layout {
+  display: flex;
+  gap: 20px;
+}
+
+.input-panel,
+.data-layout {
+  flex: 1;
+  min-width: 0;
+}
+
+.data-layout {
+  display: flex;
+  flex-direction: row;
+}
+
+.top-panel {
+  display: flex;
+  gap: 20px;
+}
+
+.mainTitle,
+.user-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-panel {
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  margin-right: 10px;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.transaction-history td,
+.transaction-history th {
+  padding: 10px 15px;
+  text-align: center;
+}
+
+.history-table h3 {
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.history-table {
+  width: 100%;
+  max-width: 400px;
+}
+
+
+
+
+

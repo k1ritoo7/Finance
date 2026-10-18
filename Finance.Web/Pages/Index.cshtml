@@ -1,0 +1,234 @@
+﻿@page
+@using Finance.Web.Models
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="top-panel">
+    
+    <h1 class="mainTitle">Přehled financí</h1>
+
+    <div class="user-panel">
+            
+        <button type="button"
+                class="switch-profile"
+                aria-label="Přepnout profil">
+            <img class="avatar" src="/images/change.png" alt="">
+        </button>
+
+        <span>Tomáš</span>
+
+        <img class="avatar" src="/images/user.png" alt="Profilový obrázek"/>
+        
+    </div>
+    
+</div>
+
+
+<div class="monthSelector">
+    
+    <button class="leftButton" type="button">ᐊ</button>
+    <h2 class="currentMonth">Říjen 2026</h2>
+    <button class="rightButton" type="button">ᐅ</button>
+
+</div>
+
+
+<div class="main-layout">
+    
+    <section class="input-panel">
+        
+
+        <section class="income">
+
+            <h3>Příjmy</h3>
+
+            <div class="income-layout">
+
+                <div class="income-group">
+
+                    <label for="incomeT">Příjem T:</label>
+                    <input id="incomeT"
+                           name="incomeT"
+                           type="number"/>
+                </div>
+
+                <div class="income-group">
+
+                    <label for="incomeE">Příjem E:</label>
+                    <input id="incomeE"
+                           name="incomeE"
+                           type="number"/>
+                </div>
+
+                <div class="income-group">
+
+                    <label for="totalIncome">Celkový příjem:</label>
+                    <input id="totalIncome"
+                           name="totalIncome"
+                           type="number"
+                           readonly/>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="expenses">
+
+            <h3>Výdaje</h3>
+
+            
+
+                <form method="post" class="expense-form">
+
+                    <div class="expense-group">
+
+                        <label for="category">Kategorie:</label>
+                        <select name="category" id="category">
+                            <option value="Bydleni">Bydlení</option>
+                            <option value="Auto">Auto</option>
+                            <option value="Potraviny">Potraviny</option>
+                            <option value="Jidlo">Jídlo</option>
+                            <option value="Hygiena">Hygiena a lékárna</option>
+                            <option value="Zabava">Zábava</option>
+                            <option value="Kocky">Kočky</option>
+                            <option value="Ostatni">Ostatní</option>
+                            <option value="Investice">Investice</option>
+                        </select>
+
+                    </div>
+
+                    <div class="expense-group">
+
+                        <label for="amount">Částka</label>
+                        <input id="amount"
+                               name="amount"
+                               type="number"/>
+
+                        <button type="submit">Vložit</button>
+                        <button type="button">⭯</button>
+
+                    </div>
+                </form>
+
+
+            
+
+            <div class="expense-category">
+
+                <div class="category-row">
+                    <span>Bydlení</span>
+                    <span class="amount">500kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Auto</span>
+                    <span class="amount">80kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Potraviny</span>
+                    <span class="amount">1000kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Jídlo</span>
+                    <span class="amount">560kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Hygiena a lékárna</span>
+                    <span class="amount">480kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Zábava</span>
+                    <span class="amount">123kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Kočky</span>
+                    <span class="amount">5kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Ostatní</span>
+                    <span class="amount">20000kč</span>
+                </div>
+
+                <div class="category-row">
+                    <span>Investice</span>
+                    <span class="amount">99999kč</span>
+                </div>
+
+            </div>
+
+            <div class="totalAmount">
+
+                <div class="total-expense-layout">
+
+                    <span>Celkové výdaje:</span>
+                    <span class="totalExpense">malo</span>
+
+                </div>
+
+                <div class="total-saved-layout">
+
+                    <span>Celkem ušetřeno:</span>
+                    <span class="totalSaved">hodne</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+    
+    
+    <section class="data-layout">
+        
+        <section class="history-table">
+            
+            <h3>Historie</h3>
+
+            <table class="transaction-history">
+
+                <thead>
+                <tr>
+                    <th>Datum</th>
+                    <th>Uživatel</th>
+                    <th>Kategorie</th>
+                    <th>Částka</th>
+                </tr>
+                </thead>
+
+
+                <tbody>
+                <tr>
+                    <td>17.10.2026</td>
+                    <td>Tomáš</td>
+                    <td>Auto</td>
+                    <td>2000kč</td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+        
+        <section class="data-chart">
+            
+            <canvas id="expenseChart"></canvas>
+            
+        </section>
+        
+    </section>
+
+</div>
+
