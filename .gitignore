@@ -5,3 +5,8 @@ riderModule.iml
 /_ReSharper.Caches/
 .idea/
 *.DotSettings.user
+#Local SQLite DBs
+*.db
+*.db-shm
+*.db-wal
+*.sqbpro

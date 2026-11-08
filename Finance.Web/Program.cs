@@ -1,7 +1,13 @@
+using Finance.Web.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddDbContext<FinanceDbContext>(options =>
+    options.UseSqlite("Data Source=Finance.db"));
 
 var app = builder.Build();
 

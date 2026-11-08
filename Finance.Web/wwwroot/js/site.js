@@ -3,11 +3,7 @@
 
 // Write your JavaScript code.
 
-const expenses = [
-    { category: "Auto", amount: 1000 },
-    { category: "Potraviny", amount: 1500 },
-    { category: "Bydlení", amount: 5000 }
-]
+const expenses = []
 
 const categories = expenses.map(e => e.category)
 const amounts = expenses.map(e => e.amount)
@@ -49,3 +45,27 @@ const canvas = document.getElementById("expenseChart")
 if (canvas) {
     const chart = new Chart(canvas, config);
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const incomeT = document.getElementById("incomeT");
+    const incomeE = document.getElementById("incomeE");
+    const totalIncome = document.getElementById("totalIncome");
+
+    function calculateTotalIncome() {
+
+        const amountT = Number(incomeT.value) || 0;
+        const amountE = Number(incomeE.value) || 0;
+
+        const total = amountT + amountE;
+
+        totalIncome.value = total.toLocaleString("cs-CZ", {
+            maximumFractionDigits: 0
+        })
+    }
+
+    incomeT.addEventListener("input", calculateTotalIncome);
+    incomeE.addEventListener("input", calculateTotalIncome);
+
+    calculateTotalIncome();
+});

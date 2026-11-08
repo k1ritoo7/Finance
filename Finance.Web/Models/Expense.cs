@@ -8,7 +8,10 @@ public class Expense
         Amount = amount;
     }    
     
+    public int Id { get; set; }
     public string Category { get; set; } 
     public decimal Amount { get; set; } 
     public DateTime Date { get; set; } =  DateTime.Today;
 }
+
+

@@ -1,49 +1,75 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Formatters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Finance.Web.Models;
+using Finance.Web.Data;
+using Microsoft.EntityFrameworkCore;
+using System.Globalization;
+
 
 namespace Finance.Web.Pages;
-using Finance.Web.Models;
+
 
 public class IndexModel : PageModel
 {
+    private readonly FinanceDbContext _context;
 
-    public decimal TotalExpenses { get; set; }
-    public List<Expense> Expenses { get; set; } = new();
-    
-    
-    public void OnGet()
+    public List<Expense> ExpensesList { get; set; } = [];
+
+    public IndexModel(FinanceDbContext context)
     {
-        var seznam = new List<Expense>
+        _context = context;
+        
+    }
+
+    public IReadOnlyDictionary<string, string> Categories { get; } =
+        new Dictionary<string, string>
         {
+            ["Bydleni"] = "Bydlení",
+            ["Auto"] = "Auto",
+            ["Potraviny"] = "Potraviny",
+            ["Jidlo"] = "Jídlo",
+            ["Hygiena"] = "Hygiena a lékárna",
+            ["Zabava"] = "Zábava",
+            ["Kocky"] = "Kočky",
+            ["Ostatni"] = "Ostatní",
+            ["Investice"] = "Investice"
         };
 
-        TotalExpenses = seznam
-            .Sum(e => e.Amount);
 
-        Expenses = seznam;
-    }
-
-    public void OnPost(string category, decimal amount)
+    public decimal TotalExpenses => ExpensesList.Sum(expense => expense.Amount);
+    
+    
+    public async Task OnGetAsync()
     {
-        if (string.IsNullOrWhiteSpace(category))
-        {
-            Console.WriteLine("Neplatna kategorie");
-            return;
-        }
-        else if (amount <= 0)
-        {
-            Console.WriteLine("Neplatna castka");
-            return;
-        }
-        
-        
-        Console.WriteLine($"{category}: {amount}");
-        var seznam = new List<Expense>{};
-        seznam.Add(new Expense(category, amount));
-        Expenses = seznam;
-        
+        ExpensesList = await _context.Expenses
+            .OrderByDescending(expense => expense.Date)
+            .ThenByDescending(expense => expense.Id)
+            .ToListAsync();
     }
-    
-    
-}
+
+    public async Task<IActionResult> OnPostAsync(
+        string? category,
+        string? amount)
+    {
+        if (string.IsNullOrWhiteSpace(category) ||
+            !decimal.TryParse(
+                amount,
+                NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out decimal parsedAmount) ||
+            parsedAmount <= 1)
+        {
+            TempData["Error"] = "Neplatná kategorie nebo částka.";
+            return RedirectToPage();
+        }
+
+        var expense = new Expense(category, parsedAmount);
+
+        _context.Expenses.Add(expense);
+
+        await _context.SaveChangesAsync();
+
+        return RedirectToPage();
+    }
+} 
