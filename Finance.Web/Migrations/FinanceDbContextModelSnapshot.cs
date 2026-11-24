@@ -37,6 +37,32 @@ namespace Finance.Web.Migrations
 
                     b.ToTable("Expenses");
                 });
+
+            modelBuilder.Entity("Finance.Web.Models.MonthlyIncome", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("IncomeE")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("IncomeT")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Year", "Month")
+                        .IsUnique();
+
+                    b.ToTable("MonthlyIncomes");
+                });
 #pragma warning restore 612, 618
         }
     }

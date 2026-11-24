@@ -11,5 +11,17 @@ public class FinanceDbContext : DbContext
     }
 
     public DbSet<Expense> Expenses => Set<Expense>();
+    
+    public DbSet<MonthlyIncome> MonthlyIncomes => Set<MonthlyIncome>();
 
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<MonthlyIncome>()
+            .HasIndex(income => new { income.Year, income.Month })
+            .IsUnique();
+    }
+    
+    
 }
