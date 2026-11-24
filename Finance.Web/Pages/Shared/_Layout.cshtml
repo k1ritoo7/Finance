@@ -1,28 +1,39 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>@ViewData["Title"] - Finance.Web</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Finance</title>
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
-    <link rel="stylesheet" href="~/Finance.Web.styles.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Finance.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-
-<div class="container-fluid">
-    <main role="main" class="pb-3">
-        @RenderBody()
-    </main>
-</div>
-
-
+<header class="top">
+    <a class="brand" asp-page="/Index">
+        <span class="logo"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 4 2 4-7" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        Finance
+    </a>
+    <nav class="finance-nav" aria-label="Hlavní navigace">
+        <a class="active" asp-page="/Index">Přehled financí</a>
+        <button type="button" disabled>Další stránka</button>
+        <button type="button" disabled>Další stránka</button>
+    </nav>
+    <div class="user user-panel">
+        <button class="iconbtn switch-profile" type="button" disabled aria-label="Přepnout profil" title="Přepínání profilů připravujeme">⇄</button>
+        <span>Tomáš</span>
+        <img class="avatar" src="~/images/user.png" alt="Profilový obrázek" />
+        <span class="logout-space" aria-hidden="true"></span>
+    </div>
+</header>
+<main role="main" class="wrap">
+    @RenderBody()
+</main>
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 <script src="~/lib/chart.js/dist/chart.umd.min.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
-
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

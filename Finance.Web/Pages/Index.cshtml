@@ -1,224 +1,146 @@
-﻿@page
-@using Finance.Web.Models
+@page
+@using System.Globalization
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Přehled financí";
+    var culture = CultureInfo.GetCultureInfo("cs-CZ");
+    var colors = new[] { "#6195e8", "#91a9d2", "#55b7ad", "#a094d5", "#d3ad79", "#c58ca7", "#72b3cf", "#8793aa", "#7cba98" };
+    var colorIndex = 0;
+    var otherTotal = Model.ExpensesList.Where(e => !Model.Categories.ContainsKey(e.Category)).Sum(e => e.Amount);
 }
 
-<div class="top-panel">
-    
-    <h1 class="mainTitle">Přehled financí</h1>
-
-    <div class="user-panel">
-            
-        <button type="button"
-                class="switch-profile"
-                aria-label="Přepnout profil">
-            <img class="avatar" src="/images/change.png" alt="">
-        </button>
-
-        <span>Tomáš</span>
-
-        <img class="avatar" src="/images/user.png" alt="Profilový obrázek"/>
-        
-    </div>
-    
+<div class="monthSelector month">
+    <button class="iconbtn leftButton" type="button" disabled aria-label="Předchozí měsíc">‹</button>
+    <h1 class="currentMonth">Říjen 2026</h1>
+    <button class="iconbtn rightButton" type="button" disabled aria-label="Následující měsíc">›</button>
 </div>
+<p class="demo">Zatím jsou zobrazeny všechny evidované výdaje. Výběr měsíce připravujeme.</p>
 
-
-<div class="monthSelector">
-    
-    <button class="leftButton" type="button">ᐊ</button>
-    <h2 class="currentMonth">Říjen 2026</h2>
-    <button class="rightButton" type="button">ᐅ</button>
-
-</div>
-
-
-<div class="main-layout">
-    
-    <section class="input-panel">
-        
-
-        <section class="income">
-
-            <h3>Příjmy</h3>
-
-            <div class="income-layout">
-
+<div class="layout main-layout" id="financeDashboard" data-total="@Model.TotalExpenses.ToString(CultureInfo.InvariantCulture)">
+    <div class="column input-panel">
+        <section class="finance-card income">
+            <h2>Příjmy</h2>
+            <div class="fields income-layout">
                 <div class="income-group">
-
-                    <label for="incomeT">Příjem T:</label>
-                    <input id="incomeT"
-                           name="incomeT"
-                           type="number"
-                           min="0"
-                           step="1">
+                    <label for="incomeT">Příjem T</label>
+                    <input id="incomeT" name="incomeT" type="number" min="0" step="1" />
                 </div>
-
                 <div class="income-group">
-
-                    <label for="incomeE">Příjem E:</label>
-                    <input id="incomeE"
-                           name="incomeE"
-                           type="number"
-                           min="0"
-                           step="1"/>
+                    <label for="incomeE">Příjem E</label>
+                    <input id="incomeE" name="incomeE" type="number" min="0" step="1" />
                 </div>
-
-                <div class="income-group">
-
-                    <label for="totalIncome">Celkový příjem:</label>
-                    <input id="totalIncome"
-                           name="totalIncome"
-                           type="text"
-                           step="1"
-                           readonly/>
-
-                </div>
-
             </div>
-
+            <div class="total-income">
+                <label for="totalIncome">Celkový příjem</label>
+                <input id="totalIncome" name="totalIncome" type="text" readonly />
+            </div>
+            <p class="notice">Příjmy zatím nejsou ukládány.</p>
         </section>
-
-
-
-        <section class="expenses">
-
-            <h3>Výdaje</h3>
-
+        <section class="finance-card expenses">
+            <h2>Výdaje</h2>
             @if (TempData["Error"] is string error)
             {
-                <p class="validation-error">@error</p>
+                <p class="validation-error" role="alert">@error</p>
             }
-
-                <form method="post" class="expense-form">
-
+            <form method="post" class="expense-form" id="expense-form" asp-antiforgery="true">
+                <div class="fields">
                     <div class="expense-group">
-
-                        <label for="category">Kategorie:</label>
-                        <select name="category" id="category">
-                            @foreach (var category in Model.Categories)
-                            {
-                                <option value="@category.Key">@category.Value</option>
-                            }
-                        </select>
-
+                        <label for="category" id="categoryCaption">Kategorie</label>
+                        <div class="custom-select" id="categoryControl">
+                            <select name="category" id="category">
+                                @foreach (var category in Model.Categories)
+                                {
+                                    <option value="@category.Key">@category.Value</option>
+                                }
+                            </select>
+                        </div>
                     </div>
-
                     <div class="expense-group">
-
-                        <label for="amount">Částka</label>
-                        <input id="amount"
-                               name="amount"
-                               type="number"
-                               step="0.00001"
-                               min="0.00001"
-                               required/>
-
-                        <button type="submit">Vložit</button>
-                        <button type="button">⭯</button>
-
+                        <label for="amount">Částka (Kč)</label>
+                        <input id="amount" name="amount" type="number" step="0.00001" min="0.00001" placeholder="0,00" required />
                     </div>
-                </form>
-
-
-            
-
-            <div class="expense-category">
-
+                </div>
+                <div class="actions">
+                    <button type="submit" class="primary">Vložit</button>
+                    <button type="reset" class="iconbtn reset-button" aria-label="Vymazat formulář">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M3 8h11a6 6 0 0 1 0 12" />
+                            <path d="m8 3-5 5 5 5" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+            <div class="categories expense-category">
                 @foreach (var category in Model.Categories)
                 {
-                    var categoryTotal = Model.ExpensesList
-                        .Where(expense => expense.Category == category.Key)
-                        .Sum(expense => expense.Amount);
-
-                    <div class="category-row">
-                        <span>@category.Value</span>
-
-                        <span class="amount">
-                            @categoryTotal.ToString("N2") Kč
-                        </span>
+                    var categoryTotal = Model.ExpensesList.Where(e => e.Category == category.Key).Sum(e => e.Amount);
+                    var color = colors[colorIndex++ % colors.Length];
+                    <div class="category-row" data-label="@category.Value" data-amount="@categoryTotal.ToString(CultureInfo.InvariantCulture)" data-color="@color">
+                        <span><i class="dot" style="background:@color" aria-hidden="true"></i>@category.Value</span>
+                        <span class="amount">@categoryTotal.ToString("N2", culture) Kč</span>
                     </div>
                 }
-
-            </div>
-
-            <div class="totalAmount">
-
-                <div class="total-expense-layout">
-
-                    <span>Celkové výdaje:</span>
-                    <span class="totalExpense">@Model.TotalExpenses.ToString("N2") Kč</span>
-
-                </div>
-
-                <div class="total-saved-layout">
-
-                    <span>Celkem ušetřeno:</span>
-                    <span class="totalSaved">0 Kč</span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </section>
-    
-    
-    <section class="data-layout">
-        
-        <section class="history-table">
-            
-            <h3>Historie</h3>
-
-            <table class="transaction-history">
-
-                <thead>
-                <tr>
-                    <th>Datum</th>
-                    <th>Uživatel</th>
-                    <th>Kategorie</th>
-                    <th>Částka</th>
-                </tr>
-                </thead>
-
-
-                <tbody>
-                
-                @if (Model.ExpensesList.Count == 0)
+                @if (otherTotal != 0)
                 {
-                    <tr>
-                        <td colspan="4">Zatím nejsou evidovány žádné výdaje.</td>
-                    </tr>
+                    <div class="category-row" data-label="Neznámá kategorie" data-amount="@otherTotal.ToString(CultureInfo.InvariantCulture)" data-color="#a8b3c5">
+                        <span><i class="dot" style="background:#a8b3c5" aria-hidden="true"></i>Neznámá kategorie</span>
+                        <span class="amount">@otherTotal.ToString("N2", culture) Kč</span>
+                    </div>
                 }
-                else
-                {
-                    @foreach (var expense in Model.ExpensesList)
+            </div>
+        </section>
+        <section class="finance-card totals totalAmount" aria-label="Souhrn">
+            <div class="total-row total-expense-layout">
+                <span>Celkové výdaje</span>
+                <strong class="totalExpense" id="totalExpense">@((-Model.TotalExpenses).ToString("N2", culture)) Kč</strong>
+            </div>
+            <div class="total-row total-saved-layout">
+                <span>Celkem ušetřeno</span>
+                <strong class="totalSaved" id="totalSaved">—</strong>
+            </div>
+            <p class="notice">Orientační úspory z ručně zadaných příjmů a všech evidovaných výdajů.</p>
+        </section>
+    </div>
+    <div class="column data-layout">
+        <section class="finance-card data-chart">
+            <h2>Rozložení výdajů</h2>
+            <div class="chart-layout">
+                <div class="pie" id="pie">
+                    <canvas id="expenseChart" role="img" aria-label="Prstencový graf výdajů podle kategorií"></canvas>
+                    <div class="chart-center">
+                        <span id="chartCenterLabel">Celkové výdaje</span>
+                        <strong id="chartCenterValue">@Model.TotalExpenses.ToString("N2", culture) Kč</strong>
+                        <small id="chartCenterDetail">@(Model.TotalExpenses > 0 ? "100 %" : "0 %")</small>
+                    </div>
+                </div>
+                <div class="legend" id="legend"></div>
+            </div>
+        </section>
+        <section class="finance-card history history-table">
+            <h2>Historie</h2>
+            <div class="table-scroll" tabindex="0" aria-label="Historie výdajů, posuvná tabulka">
+                <table class="transaction-history">
+                    <thead><tr><th>Datum</th><th>Uživatel</th><th>Kategorie</th><th>Částka</th></tr></thead>
+                    <tbody>
+                    @if (Model.ExpensesList.Count == 0)
                     {
-                        <tr>
-                            <td>@expense.Date.ToString("dd.MM.yyyy")</td>
-                            <td>—</td>
-                            <td>@expense.Category</td>
-                            <td>@expense.Amount Kč</td>
-                        </tr>
+                        <tr><td colspan="4" class="empty-history">Zatím nejsou evidovány žádné výdaje.</td></tr>
                     }
-                }
-                
-                </tbody>
-
-            </table>
-
+                    else
+                    {
+                        @foreach (var expense in Model.ExpensesList)
+                        {
+                            <tr>
+                                <td>@expense.Date.ToString("dd.MM.yyyy")</td>
+                                <td>—</td>
+                                <td>@(Model.Categories.TryGetValue(expense.Category, out var label) ? label : expense.Category)</td>
+                                <td>@expense.Amount.ToString("N2", culture) Kč</td>
+                            </tr>
+                        }
+                    }
+                    </tbody>
+                </table>
+            </div>
         </section>
-        
-        <section class="data-chart">
-            
-            <canvas id="expenseChart"></canvas>
-            
-        </section>
-        
-    </section>
-
+    </div>
 </div>
-
